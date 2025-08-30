@@ -1,6 +1,6 @@
 <html>
 <body>
-<h1>Hello from JSP!</h1>
-<a href="hello">Go to HelloWorldServlet</a>
+<h1>Welcome to Order App</h1>
+<a href="orders">Go to Orders CRUD</a>
 </body>
 </html>

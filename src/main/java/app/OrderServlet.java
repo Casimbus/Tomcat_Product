@@ -1,6 +1,7 @@
 package app;
 
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -10,13 +11,13 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.*;
 
-//@WebServlet("/orders/*")
+@WebServlet("/orders/*")
 public class OrderServlet extends HttpServlet {
     private final Map<Integer, Order> orders = new HashMap<>();
     private final ObjectMapper mapper = new ObjectMapper();
     private int idCounter = 1;
 
-    // CREATE (POST)
+
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -28,15 +29,15 @@ public class OrderServlet extends HttpServlet {
         mapper.writeValue(resp.getOutputStream(), order);
     }
 
-    // READ (GET /orders/{id})
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        String pathInfo = req.getPathInfo(); // /{id}
+        String pathInfo = req.getPathInfo();
         resp.setContentType("application/json");
 
         if (pathInfo == null || pathInfo.equals("/")) {
-            // вернуть все заказы
+
             mapper.writeValue(resp.getOutputStream(), orders.values());
         } else {
             int id = Integer.parseInt(pathInfo.substring(1));
@@ -50,7 +51,7 @@ public class OrderServlet extends HttpServlet {
         }
     }
 
-    // UPDATE (PUT /orders/{id})
+
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -73,7 +74,7 @@ public class OrderServlet extends HttpServlet {
         }
     }
 
-    // DELETE (DELETE /orders/{id})
+
     @Override
     protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
